@@ -11,4 +11,5 @@ recon/*
 !recon/probe-ext/
 
 # Build output
-/extension.zip
+/*.zip
+*.stackdump
