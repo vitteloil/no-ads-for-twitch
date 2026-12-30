@@ -1,0 +1,11 @@
+const port=9333;
+const v=await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+const ws=new WebSocket(v.webSocketDebuggerUrl);
+let id=0;const p=new Map();
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(p.has(m.id))p.get(m.id)(m);});
+await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+const send=(method,params={})=>new Promise(res=>{const i=++id;p.set(i,res);ws.send(JSON.stringify({id:i,method,params}));});
+for (const m of ['Extensions.reload','Extensions.uninstall','Extensions.getExtensions']) console.log(m, JSON.stringify(await send(m,{id:'digmhehiegigimlmepcidlnjfdnbibmn'})));
+console.log('again loadUnpacked', JSON.stringify(await send('Extensions.loadUnpacked',{path: process.argv[2]})));
+console.log('list', JSON.stringify((await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).map(t=>t.url).filter(u=>u.includes('chrome-extension')).slice(0,10)));
+process.exit(0);

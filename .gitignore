@@ -1,0 +1,14 @@
+# Local browser data
+.chrome-profile/
+prof/
+
+# Captures and downloaded Twitch files
+samples/
+*.log
+recon/*
+!recon/harness.mjs
+!recon/lr-test/
+!recon/probe-ext/
+
+# Build output
+/extension.zip
