@@ -25,7 +25,7 @@ Replaces ad breaks on Twitch live channel pages with the channel's live stream.
 
 ## Privacy: host permission justification
 
-The extension runs only on www.twitch.tv, where its content script detects an ad break in the video player and shows a replacement player. gql.twitch.tv is used to request an anonymous playback token for the channel being watched. usher.ttvnw.net is used to get that channel's stream manifest. *.hls.ttvnw.net is used to load the playlists and video. No other sites are accessed and no data is sent to the developer.
+The extension requests no API permissions and no host_permissions. Its only site access is the content script on https://www.twitch.tv/*. This is needed to detect an ad break in the Twitch video player and show a replacement player with the channel's live stream. The script requests the stream from Twitch's own servers. It does not run on any other site, and no data is sent to the developer.
 
 ## Privacy: remote code
 
@@ -33,8 +33,8 @@ No, I am not using remote code. (hls.js 1.6.13 is bundled in the package as hls.
 
 ## Test instructions
 
-No account or login is needed.
+No account or login needed.
 1. Open https://www.twitch.tv and choose a live channel with many viewers.
-2. Leave the stream playing until Twitch starts an ad break. Reloading the page often triggers one.
-3. A replacement player appears over the Twitch player and shows the live stream. Move the mouse over it to see its controls and the "AD-FREE" label.
-4. When the break ends, the replacement player is removed and the Twitch player returns.
+2. Leave it playing until an ad break starts. Reloading the page often triggers one.
+3. A replacement player appears over the Twitch player and shows the live stream. Hover over it to see its controls and the "AD-FREE" label.
+4. When the break ends, it is removed and the Twitch player returns.
