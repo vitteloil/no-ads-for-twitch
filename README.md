@@ -45,3 +45,7 @@ No analytics, and nothing is sent to the developer. The extension only runs on `
 ## Third-party code
 
 `extension/hls.min.js` is [hls.js](https://github.com/video-dev/hls.js), under the Apache License 2.0. See `extension/hls.LICENSE.txt`.
+
+## License
+
+The project's own code is under the [MIT License](LICENSE). Third-party code keeps its own license (see above).
