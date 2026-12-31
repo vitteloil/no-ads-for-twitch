@@ -17,11 +17,15 @@ Twitch only injects an ad break into playback sessions **created during the ad w
 
 ## Installation
 
+**Recommended:** install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/mlibnhldhmjggoingimbmkbciejhiplk). Chrome then keeps it up to date automatically.
+
+### Manual installation
+
 1. Download `no-ads-for-twitch-1.0.1.zip` from the [latest release](https://github.com/vitteloil/no-ads-for-twitch/releases/latest) and extract it to a folder you will keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the extracted folder (or `extension/` if you cloned this repository).
 
-Extensions installed this way do not update automatically.
+Extensions installed this way do not update automatically. Do not keep both versions enabled at the same time.
 
 ## Privacy
 
